@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+
+<html class="light" lang="tr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>smoke-fix - Counter</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-variant": "#d9e4ea",
+                    "on-secondary-fixed": "#314055",
+                    "on-surface-variant": "#566166",
+                    "surface-container-highest": "#d9e4ea",
+                    "secondary-fixed": "#d3e4fe",
+                    "surface-container-high": "#e1e9ee",
+                    "on-primary": "#f7f7ff",
+                    "secondary-container": "#d3e4fe",
+                    "tertiary-dim": "#54506b",
+                    "tertiary-container": "#e3dbfd",
+                    "surface-bright": "#f7f9fb",
+                    "on-tertiary-container": "#514d68",
+                    "on-primary-fixed-variant": "#535b71",
+                    "error-container": "#fe8983",
+                    "on-surface": "#2a3439",
+                    "surface-tint": "#565e74",
+                    "primary-fixed": "#dae2fd",
+                    "on-primary-fixed": "#373f54",
+                    "on-secondary-container": "#435368",
+                    "inverse-on-surface": "#9a9d9f",
+                    "on-background": "#2a3439",
+                    "on-primary-container": "#4a5167",
+                    "inverse-surface": "#0b0f10",
+                    "surface-dim": "#cfdce3",
+                    "on-secondary-fixed-variant": "#4d5d73",
+                    "on-error-container": "#752121",
+                    "outline": "#717c82",
+                    "on-secondary": "#f7f9ff",
+                    "outline-variant": "#a9b4b9",
+                    "surface": "#f7f9fb",
+                    "surface-container": "#e8eff3",
+                    "on-tertiary": "#fcf7ff",
+                    "tertiary-fixed-dim": "#d4cdee",
+                    "inverse-primary": "#dae2fd",
+                    "error-dim": "#4e0309",
+                    "surface-container-low": "#f0f4f7",
+                    "on-tertiary-fixed": "#3e3a54",
+                    "secondary-dim": "#44546a",
+                    "tertiary-fixed": "#e3dbfd",
+                    "surface-container-lowest": "#ffffff",
+                    "secondary": "#506076",
+                    "primary-dim": "#4a5268",
+                    "secondary-fixed-dim": "#c5d6f0",
+                    "primary-fixed-dim": "#ccd4ee",
+                    "background": "#f7f9fb",
+                    "error": "#9f403d",
+                    "primary-container": "#dae2fd",
+                    "primary": "#565e74",
+                    "tertiary": "#605c78",
+                    "on-error": "#fff7f6",
+                    "on-tertiary-fixed-variant": "#5b5672"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "2xl": "1.5rem",
+                    "full": "9999px"
+            },
+            "fontFamily": {
+                    "headline": ["Inter", "sans-serif"],
+                    "display": ["Inter", "sans-serif"],
+                    "body": ["Inter", "sans-serif"],
+                    "label": ["Inter", "sans-serif"]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen flex flex-col font-body selection:bg-primary-container selection:text-on-primary-container">
+<!-- TopAppBar -->
+<header class="flex justify-between items-center w-full px-6 py-4 bg-slate-50/80 dark:bg-slate-900/80 backdrop-blur-md sticky top-0 z-50 no-border shadow-none font-['Inter'] font-semibold tracking-tight">
+<div class="flex items-center gap-3">
+<span class="text-lg font-bold tracking-tighter text-slate-900 dark:text-slate-50">smoke-fix</span>
+</div>
+<div class="flex items-center">
+<button aria-label="Toggle Theme" class="text-slate-500 dark:text-slate-400 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 transition-colors p-2 rounded-full flex items-center justify-center active:scale-95 duration-200 ease-in-out">
+<span class="material-symbols-outlined" style="font-variation-settings: 'wght' 400;">light_mode</span>
+</button>
+</div>
+</header>
+<!-- Main Content Canvas (The Kinetic Gallery) -->
+<main class="flex-1 flex flex-col items-center justify-center p-6 relative overflow-hidden">
+<!-- Ambient Background Glow -->
+<div class="absolute inset-0 z-0 flex justify-center items-center pointer-events-none opacity-40">
+<div class="w-[40vw] h-[40vw] max-w-[400px] max-h-[400px] rounded-full bg-surface-container-high blur-[80px]"></div>
+</div>
+<!-- The Plinth (Primary Counter Card) -->
+<div class="bg-surface-container-lowest rounded-2xl p-10 flex flex-col items-center w-full max-w-[340px] shadow-[0_20px_40px_rgba(42,52,57,0.06)] relative z-10">
+<span class="font-label text-xs uppercase tracking-[0.1em] text-inverse-on-surface mb-8 font-medium">GÜNCEL SAYI</span>
+<!-- Large Central Display -->
+<div class="font-display font-semibold text-[5rem] leading-none tracking-tighter text-on-surface mb-12">
+                0
+            </div>
+<!-- Primary Controls (+ / -) -->
+<div class="flex items-center justify-center gap-6 w-full">
+<!-- Azalt (-) -->
+<button aria-label="Azalt" class="bg-surface-container h-14 w-14 rounded-xl flex items-center justify-center text-on-surface hover:bg-surface-container-high transition-colors active:scale-95 duration-200 shadow-[0_2px_8px_rgba(42,52,57,0.04)]">
+<span class="material-symbols-outlined" style="font-size: 28px; font-variation-settings: 'wght' 300;">remove</span>
+</button>
+<!-- Artır (+) -->
+<button aria-label="Artır" class="bg-gradient-to-b from-primary to-primary-dim shadow-[inset_0_1px_0_rgba(255,255,255,0.15),0_12px_24px_rgba(86,94,116,0.25)] h-20 w-20 rounded-xl flex items-center justify-center text-on-primary hover:scale-[1.02] transition-transform active:scale-95 duration-200">
+<span class="material-symbols-outlined" style="font-size: 36px; font-variation-settings: 'wght' 300;">add</span>
+</button>
+</div>
+</div>
+<!-- Asymmetric Secondary Actions -->
+<div class="w-full max-w-[340px] mt-8 flex justify-between items-center px-2 relative z-10">
+<!-- Reset -->
+<button class="text-error flex items-center gap-1.5 text-sm font-medium hover:bg-error-container/20 px-3 py-2 rounded-lg transition-colors active:scale-95 duration-200 group">
+<span class="material-symbols-outlined text-[20px] group-hover:-rotate-90 transition-transform duration-300">restart_alt</span>
+<span>Sıfırla</span>
+</button>
+<!-- History -->
+<button class="text-on-surface-variant flex items-center gap-2 text-sm font-medium hover:bg-surface-container-highest px-4 py-2.5 rounded-lg transition-colors bg-surface-container-low shadow-[0_4px_12px_rgba(42,52,57,0.04)] active:scale-95 duration-200">
+<span class="material-symbols-outlined text-[20px]">history</span>
+<span>Geçmiş</span>
+</button>
+</div>
+</main>
+</body></html>

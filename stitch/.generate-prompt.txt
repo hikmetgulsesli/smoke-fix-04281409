@@ -1,0 +1,158 @@
+# 1. Genel Bakış
+
+smoke-fix-04281409, React 18 + Vite + TypeScript ile geliştirilen basit bir sayaç uygulamasıdır. Kullanıcı sayıyı artırabilir, azaltabilir, sıfırlayabilir; açık/koyu tema tercihini değiştirebilir ve geçmiş işlem kayıtlarını modal pencerede görüntüleyebilir. Uygulama tek sayfadan (SPA) oluşur, tüm etkileşimler anlık gerçekleşir ve hiçbir backend bağımlılığı yoktur. Hedef kitle: doğrudan tarayıcıda hızlıca sayaç işlevi kullanmak isteyen herkes.
+
+# 2. Hedefler
+
+- Kullanıcıya anlık ve görsel geri bildirim sunan sayaç deneyimi sağlamak.
+- Artır, azalt, sıfırla işlemlerinin tümünde buton ve ikonların gerçek, çalışır durumda olmasını garantilemek.
+- Açık/koyu tema geçişinin uygulama genelinde tutarlı şekilde uygulanmasını sağlamak.
+- Yapılan her sayaç değişikliğinin localStorage üzerinde kalıcı geçmiş kaydı tutulmasını sağlamak.
+- Geçmiş kayıtlarının modal içinde zaman damgasıyla listelenmesini sağlamak.
+- 320 px'den 1920 px'e kadar duyarlı (responsive) düzen sunmak.
+- Erişilebilirlik standartlarını (WCAG 2.1 AA) karşılamak.
+
+# 3. Tech Stack Detayı
+
+- Framework: React 18 (functional components + hooks)
+- Build: Vite 5.x (HMR, fast builds)
+- Language: TypeScript 5.x (strict mode)
+- Styling: Tailwind CSS 3.4 (utility-first)
+- State: React useState + useReducer (counter state), localStorage (persisted history)
+- Icons: Lucide React (tüm ikonlar gerçek ve erişilebilir)
+- Storage: localStorage (history array + theme preference)
+- Routing: Gerek yok — tek sayfa uygulama
+
+# 4. Fonksiyonel Gereksinimler
+
+## 4.1 Sayaç İşlemleri
+- Artır butonu: Mevcut değeri +1 arttırır.
+- Azalt butonu: Mevcut değeri -1 azaltır.
+- Sıfırla butonu: Değeri 0 yapar ve geçmişe "Sıfırlama" kaydı ekler.
+- Her işlem sonrası değer anında ekrana yansır.
+- Sayaç değeri negatif olabilir; üst/alt sınır yoktur.
+
+## 4.2 Tema Ayarı
+- Tema değiştirici buton (güneş/ay ikonu) açık (light) ve koyu (dark) modlar arasında geçiş yapar.
+- Tercih localStorage'de "theme" anahtarıyla saklanır; sayfa yenilendiğinde korunur.
+- Tailwind darkMode: 'class' stratejisi kullanılır; <html> etiketine dark sınıfı eklenir.
+
+## 4.3 Geçmiş Modalı
+- "Geçmiş" butonuna tıklanınca tam ekran overlay modal açılır.
+- Modal içinde: İşlem tipi (Artır / Azalt / Sıfırla), yeni değer, zaman damgası (HH:MM:SS) gösterilir.
+- Geçmiş kayıtları localStorage'den okunur; sayfa kapatıldığında korunur.
+- Modal kapatma: X ikonu, Escape tuşu veya overlay alana tıklama ile.
+- "Geçmişi Temizle" butonu tüm kayıtları siler ve onay gerektirir (onay mesajı: "Tüm geçmiş silinecek. Emin misiniz?").
+
+## 4.4 Boş Durumlar
+- Geçmiş modalı açıldığında kayıt yoksa: "Henüz işlem yapılmadı" mesajı ve boş state illüstrasyonu (ikon) gösterilir.
+
+# 5. Veri Modeli
+
+## localStorage Schema
+
+```typescript
+interface HistoryRecord {
+  id: string;           // crypto.randomUUID() veya timestamp+random
+  type: 'increment' | 'decrement' | 'reset';
+  value: number;        // işlem sonrası yeni değer
+  prevValue: number;    // işlem öncesi değer
+  timestamp: string;    // ISO 8601
+}
+
+type Theme = 'light' | 'dark';
+
+// localStorage keys
+// - "smoke-fix-theme": Theme
+// - "smoke-fix-history": HistoryRecord[]
+```
+
+# 6. UI/UX Gereksinimleri
+
+## 6.1 Design System
+
+- **Aesthetic:** minimal
+- **Renk Paleti:**
+  - Light: Background #ffffff, Surface #f8fafc, Primary #0f172a, Secondary #64748b, Text #1e293b, Border #e2e8f0, Success #10b981, Error #ef4444, Warning #f59e0b
+  - Dark: Background #0f172a, Surface #1e293b, Primary #f8fafc, Secondary #94a3b8, Text #f1f5f9, Border #334155, Success #34d399, Error #f87171, Warning #fbbf24
+- **Tipografi:** Heading: Inter (600), Body: Inter (400)
+- **Icon Library:** Lucide React
+
+## 6.2 Spacing & Components
+
+- Spacing scale: 4 / 8 / 12 / 16 / 24 / 32 / 48 px
+- Border radius: kartlar 12 px, butonlar 8 px, modal 16 px
+- Shadow: kartlar shadow-md, modal shadow-xl
+- Buton: yükseklik 44 px (minimum touch target), iç padding 12 px 24 px, font 14 px 600
+- Sayaç göstergesi: font 64 px 700 (Inter), line-height 1.1
+
+# 7. Non-Functional Requirements
+
+## 7.1 Performans
+- İlk yükleme < 1 saniye (Vite + minimal bundle)
+- Tüm etkileşimler < 16 ms (60 FPS)
+- localStorage okuma/yazma < 5 ms
+
+## 7.2 Erişilebilirlik (WCAG 2.1 AA)
+- Tüm butonlarda aria-label (örnek: "Sayacı artır", "Koyu temaya geç")
+- Modal: aria-modal="true", role="dialog", focus-trap
+- Klavye: Tab ile navigasyon, Enter/Space ile buton tetikleme, Escape ile modal kapatma
+- Kontrast: tüm metinler >= 4.5:1, büyük sayaç metni >= 3:1
+- Touch hedefleri: tüm butonlar ve ikonlar minimum 44 x 44 px
+
+## 7.3 Tarayıcı Desteği
+- Chrome 90+, Firefox 88+, Safari 14+, Edge 90+
+- iOS Safari 14+, Android Chrome 90+
+- Responsive: mobile 320 px → tablet 768 px → desktop 1024 px+
+
+# 8. Proje Yapısı
+
+```
+src/
+├── components/
+│   ├── CounterDisplay.tsx
+│   ├── CounterControls.tsx
+│   ├── ThemeToggle.tsx
+│   ├── HistoryModal.tsx
+│   └── HistoryItem.tsx
+├── hooks/
+│   ├── useCounter.ts
+│   └── useLocalStorage.ts
+├── types/
+│   └── index.ts
+├── utils/
+│   └── storage.ts
+├── App.tsx
+└── main.tsx
+```
+
+# 9. Window State
+
+```typescript
+window.app = {
+  state: 'ready',
+  counter: number,
+  theme: 'light' | 'dark',
+  historyCount: number,
+  modalOpen: boolean
+}
+```
+
+# 10. Ekranlar
+
+| # | Ekran Adı | Tür | Açıklama |
+|---|-----------|-----|----------|
+| 1 | Ana Sayfa | dashboard | Sayaç göstergesi, artır/azalt/sıfırla butonları, tema değiştirici ve geçmiş butonu. Ana etkileşim ekranı. |
+| 2 | Geçmiş Modalı | modal | Yapılan sayaç işlemlerinin zaman damgalı listesi. Boş durum desteği ve geçmiş temizleme içerir. |
+| 3 | Boş Geçmiş Durumu | empty-state | Geçmiş modalı içinde kayıt yokken gösterilen bilgilendirme ekranı. "Henüz işlem yapılmadı" mesajı. |
+
+Generate a SEPARATE screen design for EVERY page, view, modal, dialog, tab panel, and settings screen described in this PRD. Do NOT skip ANY screen — even if it seems minor.
+
+MANDATORY SCREENS:
+- If the PRD mentions "settings" or "ayarlar" → generate a Settings screen
+- If the PRD mentions tabs or bottom navigation → generate EACH tab view as a separate screen
+- If the PRD mentions modals (statistics, help, share, confirmation) → generate each as a separate screen
+- If the PRD mentions error states, empty states, loading states → generate those too
+- Generate at least as many screens as there are distinct views/pages/modals in the PRD
+
+All visible text must be in Turkish. Use a dark, modern theme.

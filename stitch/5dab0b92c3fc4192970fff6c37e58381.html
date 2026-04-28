@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="tr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Boş Geçmiş Durumu - smoke-fix</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "surface-variant": "#d9e4ea",
+                        "on-secondary-fixed": "#314055",
+                        "on-surface-variant": "#566166",
+                        "surface-container-highest": "#d9e4ea",
+                        "secondary-fixed": "#d3e4fe",
+                        "surface-container-high": "#e1e9ee",
+                        "on-primary": "#f7f7ff",
+                        "secondary-container": "#d3e4fe",
+                        "tertiary-dim": "#54506b",
+                        "tertiary-container": "#e3dbfd",
+                        "surface-bright": "#f7f9fb",
+                        "on-tertiary-container": "#514d68",
+                        "on-primary-fixed-variant": "#535b71",
+                        "error-container": "#fe8983",
+                        "on-surface": "#2a3439",
+                        "surface-tint": "#565e74",
+                        "primary-fixed": "#dae2fd",
+                        "on-primary-fixed": "#373f54",
+                        "on-secondary-container": "#435368",
+                        "inverse-on-surface": "#9a9d9f",
+                        "on-background": "#2a3439",
+                        "on-primary-container": "#4a5167",
+                        "inverse-surface": "#0b0f10",
+                        "surface-dim": "#cfdce3",
+                        "on-secondary-fixed-variant": "#4d5d73",
+                        "on-error-container": "#752121",
+                        "outline": "#717c82",
+                        "on-secondary": "#f7f9ff",
+                        "outline-variant": "#a9b4b9",
+                        "surface": "#f7f9fb",
+                        "surface-container": "#e8eff3",
+                        "on-tertiary": "#fcf7ff",
+                        "tertiary-fixed-dim": "#d4cdee",
+                        "inverse-primary": "#dae2fd",
+                        "error-dim": "#4e0309",
+                        "surface-container-low": "#f0f4f7",
+                        "on-tertiary-fixed": "#3e3a54",
+                        "secondary-dim": "#44546a",
+                        "tertiary-fixed": "#e3dbfd",
+                        "surface-container-lowest": "#ffffff",
+                        "secondary": "#506076",
+                        "primary-dim": "#4a5268",
+                        "secondary-fixed-dim": "#c5d6f0",
+                        "primary-fixed-dim": "#ccd4ee",
+                        "background": "#0f172a", /* Dark mode background override based on design system request */
+                        "error": "#9f403d",
+                        "primary-container": "#dae2fd",
+                        "primary": "#565e74",
+                        "tertiary": "#605c78",
+                        "on-error": "#fff7f6",
+                        "on-tertiary-fixed-variant": "#5b5672"
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem", /* 8px as per design system buttons */
+                        "lg": "0.75rem",
+                        "xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                    fontFamily: {
+                        "headline": ["Inter", "sans-serif"],
+                        "display": ["Inter", "sans-serif"],
+                        "body": ["Inter", "sans-serif"],
+                        "label": ["Inter", "sans-serif"]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+    </style>
+</head>
+<body class="bg-[#0f172a] text-slate-50 min-h-screen flex flex-col antialiased selection:bg-primary selection:text-on-primary">
+<!-- TopAppBar from JSON -->
+<header class="docked full-width top-0 bg-slate-50/80 dark:bg-slate-900/80 backdrop-blur-md no-border shadow-none bg-slate-100 dark:bg-slate-800 flat-no-shadows flex justify-between items-center w-full px-6 py-4 fixed z-50">
+<div class="flex items-center gap-4 text-slate-900 dark:text-slate-50 font-['Inter'] font-semibold tracking-tight">
+<!-- Back Action for History Modal View -->
+<button class="p-2 -ml-2 rounded-full hover:bg-slate-200/50 dark:hover:bg-slate-800/50 transition-colors Active: scale-95 duration-200 ease-in-out text-slate-900 dark:text-slate-50">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0; stroke-width: 1.5px;">arrow_back</span>
+</button>
+<span class="text-lg font-bold tracking-tighter text-slate-900 dark:text-slate-50">smoke-fix</span>
+</div>
+<div class="flex items-center gap-2">
+<button class="p-2 rounded-full hover:bg-slate-200/50 dark:hover:bg-slate-800/50 transition-colors Active: scale-95 duration-200 ease-in-out text-slate-900 dark:text-slate-50">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0; stroke-width: 1.5px;">light_mode</span>
+</button>
+</div>
+</header>
+<!-- Main Content Canvas (Empty State) -->
+<main class="flex-grow flex flex-col items-center justify-center pt-24 pb-8 px-6">
+<!-- Glassmorphism Container for Empty State -->
+<div class="w-full max-w-md bg-[#1e293b]/60 backdrop-blur-xl rounded-xl p-10 flex flex-col items-center justify-center text-center shadow-[0_20px_40px_rgba(15,23,42,0.06)] outline outline-1 outline-white/5">
+<!-- Central Icon -->
+<div class="w-24 h-24 rounded-full bg-slate-800/50 flex items-center justify-center mb-8 shadow-inner">
+<span class="material-symbols-outlined text-5xl text-slate-500" style="font-variation-settings: 'FILL' 0, 'wght' 200;">history</span>
+</div>
+<!-- Typography Elements -->
+<h2 class="font-headline text-2xl font-semibold tracking-tight text-slate-50 mb-3">
+                Geçmiş
+            </h2>
+<p class="font-body text-base text-slate-400 max-w-[250px] leading-relaxed mb-8">
+                Henüz işlem yapılmadı
+            </p>
+<!-- Decorative/Empty visual indicator -->
+<div class="flex gap-2 opacity-30">
+<div class="w-2 h-2 rounded-full bg-slate-500"></div>
+<div class="w-2 h-2 rounded-full bg-slate-500"></div>
+<div class="w-2 h-2 rounded-full bg-slate-500"></div>
+</div>
+</div>
+</main>
+</body></html>

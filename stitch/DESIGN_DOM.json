@@ -1,0 +1,605 @@
+{
+  "generatedAt": "2026-04-28T11:13:36.550Z",
+  "screenCount": 3,
+  "screens": {
+    "57cf521c1d21477c8f3706e69f0003f3": {
+      "screenId": "57cf521c1d21477c8f3706e69f0003f3",
+      "materialSymbolsRequired": true,
+      "sections": [
+        {
+          "tag": "header",
+          "layout": "flex-row",
+          "classes": [
+            "flex",
+            "items-center",
+            "justify-between",
+            "px-6",
+            "py-8",
+            "md:px-12",
+            "md:py-10"
+          ],
+          "childCount": 0
+        }
+      ],
+      "buttons": [
+        {
+          "kind": "button",
+          "label": "Kapat",
+          "classes": [
+            "p-3",
+            "rounded-full",
+            "bg-surface-container-lowest",
+            "shadow-[0_8px_16px_rgba(15,23,42,0.04)]",
+            "text-secondary",
+            "hover:bg-surface-container-high",
+            "hover:text-on-surface",
+            "transition-colors",
+            "flex",
+            "items-center",
+            "justify-center",
+            "group"
+          ],
+          "icon": "close",
+          "action": "dismiss",
+          "expectedBehavior": "close dialog/panel or return to previous state"
+        },
+        {
+          "kind": "button",
+          "label": "Geçmişi Temizle",
+          "classes": [
+            "w-full",
+            "h-14",
+            "md:h-16",
+            "rounded-2xl",
+            "flex",
+            "items-center",
+            "justify-center",
+            "gap-3",
+            "text-error",
+            "font-semibold",
+            "text-base",
+            "md:text-lg",
+            "transition-colors",
+            "hover:bg-error-container/40",
+            "bg-error-container/20",
+            "shadow-[0_10px_20px_rgba(159,64,61,0.05)]"
+          ],
+          "icon": "delete",
+          "action": "destructive",
+          "expectedBehavior": "perform destructive action with visible feedback or confirmation"
+        }
+      ],
+      "inputs": [],
+      "navLinks": [],
+      "cards": [],
+      "icons": [
+        "close",
+        "add",
+        "remove",
+        "restart_alt",
+        "delete"
+      ],
+      "images": [],
+      "cssVars": {},
+      "colorPalette": {
+        "surface-variant": "#d9e4ea",
+        "on-secondary-fixed": "#314055",
+        "on-surface-variant": "#566166",
+        "surface-container-highest": "#d9e4ea",
+        "secondary-fixed": "#d3e4fe",
+        "surface-container-high": "#e1e9ee",
+        "on-primary": "#f7f7ff",
+        "secondary-container": "#d3e4fe",
+        "tertiary-dim": "#54506b",
+        "tertiary-container": "#e3dbfd",
+        "surface-bright": "#f7f9fb",
+        "on-tertiary-container": "#514d68",
+        "on-primary-fixed-variant": "#535b71",
+        "error-container": "#fe8983",
+        "on-surface": "#2a3439",
+        "surface-tint": "#565e74",
+        "primary-fixed": "#dae2fd",
+        "on-primary-fixed": "#373f54",
+        "on-secondary-container": "#435368",
+        "inverse-on-surface": "#9a9d9f",
+        "on-background": "#2a3439",
+        "on-primary-container": "#4a5167",
+        "inverse-surface": "#0b0f10",
+        "surface-dim": "#cfdce3",
+        "on-secondary-fixed-variant": "#4d5d73",
+        "on-error-container": "#752121",
+        "outline": "#717c82",
+        "on-secondary": "#f7f9ff",
+        "outline-variant": "#a9b4b9",
+        "surface": "#f7f9fb",
+        "surface-container": "#e8eff3",
+        "on-tertiary": "#fcf7ff",
+        "tertiary-fixed-dim": "#d4cdee",
+        "inverse-primary": "#dae2fd",
+        "error-dim": "#4e0309",
+        "surface-container-low": "#f0f4f7",
+        "on-tertiary-fixed": "#3e3a54",
+        "secondary-dim": "#44546a",
+        "tertiary-fixed": "#e3dbfd",
+        "surface-container-lowest": "#ffffff",
+        "secondary": "#506076",
+        "primary-dim": "#4a5268",
+        "secondary-fixed-dim": "#c5d6f0",
+        "primary-fixed-dim": "#ccd4ee",
+        "background": "#f7f9fb",
+        "error": "#9f403d",
+        "primary-container": "#dae2fd",
+        "primary": "#565e74",
+        "tertiary": "#605c78",
+        "on-error": "#fff7f6",
+        "on-tertiary-fixed-variant": "#5b5672"
+      },
+      "fonts": [
+        "Inter",
+        "Material Symbols Outlined"
+      ],
+      "layoutHints": {
+        "flexDirection": "col",
+        "gap": "1"
+      },
+      "behaviorContract": [
+        {
+          "kind": "button",
+          "label": "Kapat",
+          "icon": "close",
+          "action": "dismiss",
+          "expectedBehavior": "close dialog/panel or return to previous state"
+        },
+        {
+          "kind": "button",
+          "label": "Geçmişi Temizle",
+          "icon": "delete",
+          "action": "destructive",
+          "expectedBehavior": "perform destructive action with visible feedback or confirmation"
+        }
+      ],
+      "tabBar": [],
+      "title": "Geçmiş Modalı"
+    },
+    "5dab0b92c3fc4192970fff6c37e58381": {
+      "screenId": "5dab0b92c3fc4192970fff6c37e58381",
+      "materialSymbolsRequired": true,
+      "sections": [
+        {
+          "tag": "header",
+          "layout": "block",
+          "classes": [
+            "docked",
+            "full-width",
+            "top-0",
+            "bg-slate-50/80",
+            "dark:bg-slate-900/80",
+            "backdrop-blur-md",
+            "no-border",
+            "shadow-none",
+            "bg-slate-100",
+            "dark:bg-slate-800"
+          ],
+          "childCount": 2
+        },
+        {
+          "tag": "main",
+          "layout": "flex-col",
+          "classes": [
+            "flex-grow",
+            "flex",
+            "flex-col",
+            "items-center",
+            "justify-center",
+            "pt-24",
+            "pb-8",
+            "px-6"
+          ],
+          "childCount": 6
+        }
+      ],
+      "buttons": [
+        {
+          "kind": "button",
+          "label": "arrow_back",
+          "classes": [
+            "p-2",
+            "-ml-2",
+            "rounded-full",
+            "hover:bg-slate-200/50",
+            "dark:hover:bg-slate-800/50",
+            "transition-colors",
+            "Active:",
+            "scale-95",
+            "duration-200",
+            "ease-in-out",
+            "text-slate-900",
+            "dark:text-slate-50"
+          ],
+          "icon": "arrow_back",
+          "action": "click-action",
+          "expectedBehavior": "produce visible DOM/state/URL feedback; never empty onClick"
+        },
+        {
+          "kind": "button",
+          "label": "light_mode",
+          "classes": [
+            "p-2",
+            "rounded-full",
+            "hover:bg-slate-200/50",
+            "dark:hover:bg-slate-800/50",
+            "transition-colors",
+            "Active:",
+            "scale-95",
+            "duration-200",
+            "ease-in-out",
+            "text-slate-900",
+            "dark:text-slate-50"
+          ],
+          "icon": "light_mode",
+          "action": "click-action",
+          "expectedBehavior": "produce visible DOM/state/URL feedback; never empty onClick"
+        }
+      ],
+      "inputs": [],
+      "navLinks": [],
+      "cards": [],
+      "icons": [
+        "arrow_back",
+        "light_mode",
+        "history"
+      ],
+      "images": [],
+      "cssVars": {},
+      "colorPalette": {
+        "surface-variant": "#d9e4ea",
+        "on-secondary-fixed": "#314055",
+        "on-surface-variant": "#566166",
+        "surface-container-highest": "#d9e4ea",
+        "secondary-fixed": "#d3e4fe",
+        "surface-container-high": "#e1e9ee",
+        "on-primary": "#f7f7ff",
+        "secondary-container": "#d3e4fe",
+        "tertiary-dim": "#54506b",
+        "tertiary-container": "#e3dbfd",
+        "surface-bright": "#f7f9fb",
+        "on-tertiary-container": "#514d68",
+        "on-primary-fixed-variant": "#535b71",
+        "error-container": "#fe8983",
+        "on-surface": "#2a3439",
+        "surface-tint": "#565e74",
+        "primary-fixed": "#dae2fd",
+        "on-primary-fixed": "#373f54",
+        "on-secondary-container": "#435368",
+        "inverse-on-surface": "#9a9d9f",
+        "on-background": "#2a3439",
+        "on-primary-container": "#4a5167",
+        "inverse-surface": "#0b0f10",
+        "surface-dim": "#cfdce3",
+        "on-secondary-fixed-variant": "#4d5d73",
+        "on-error-container": "#752121",
+        "outline": "#717c82",
+        "on-secondary": "#f7f9ff",
+        "outline-variant": "#a9b4b9",
+        "surface": "#f7f9fb",
+        "surface-container": "#e8eff3",
+        "on-tertiary": "#fcf7ff",
+        "tertiary-fixed-dim": "#d4cdee",
+        "inverse-primary": "#dae2fd",
+        "error-dim": "#4e0309",
+        "surface-container-low": "#f0f4f7",
+        "on-tertiary-fixed": "#3e3a54",
+        "secondary-dim": "#44546a",
+        "tertiary-fixed": "#e3dbfd",
+        "surface-container-lowest": "#ffffff",
+        "secondary": "#506076",
+        "primary-dim": "#4a5268",
+        "secondary-fixed-dim": "#c5d6f0",
+        "primary-fixed-dim": "#ccd4ee",
+        "background": "#f7f9fb",
+        "error": "#9f403d",
+        "primary-container": "#dae2fd",
+        "primary": "#565e74",
+        "tertiary": "#605c78",
+        "on-error": "#fff7f6",
+        "on-tertiary-fixed-variant": "#5b5672"
+      },
+      "fonts": [
+        "Inter",
+        "Material Symbols Outlined"
+      ],
+      "layoutHints": {
+        "flexDirection": "col",
+        "gap": "4"
+      },
+      "behaviorContract": [
+        {
+          "kind": "button",
+          "label": "arrow_back",
+          "icon": "arrow_back",
+          "action": "click-action",
+          "expectedBehavior": "produce visible DOM/state/URL feedback; never empty onClick"
+        },
+        {
+          "kind": "button",
+          "label": "light_mode",
+          "icon": "light_mode",
+          "action": "click-action",
+          "expectedBehavior": "produce visible DOM/state/URL feedback; never empty onClick"
+        }
+      ],
+      "tabBar": [],
+      "title": "Boş Geçmiş Durumu"
+    },
+    "8e54bb1df60c4c2f88807c77f6155554": {
+      "screenId": "8e54bb1df60c4c2f88807c77f6155554",
+      "materialSymbolsRequired": true,
+      "sections": [
+        {
+          "tag": "header",
+          "layout": "flex-row",
+          "classes": [
+            "flex",
+            "justify-between",
+            "items-center",
+            "w-full",
+            "px-6",
+            "py-4",
+            "bg-slate-50/80",
+            "dark:bg-slate-900/80",
+            "backdrop-blur-md",
+            "sticky"
+          ],
+          "childCount": 2
+        },
+        {
+          "tag": "main",
+          "layout": "flex-col",
+          "classes": [
+            "flex-1",
+            "flex",
+            "flex-col",
+            "items-center",
+            "justify-center",
+            "p-6",
+            "relative",
+            "overflow-hidden"
+          ],
+          "childCount": 6
+        }
+      ],
+      "buttons": [
+        {
+          "kind": "button",
+          "label": "Toggle Theme",
+          "classes": [
+            "text-slate-500",
+            "dark:text-slate-400",
+            "hover:bg-slate-200/50",
+            "dark:hover:bg-slate-800/50",
+            "transition-colors",
+            "p-2",
+            "rounded-full",
+            "flex",
+            "items-center",
+            "justify-center",
+            "active:scale-95",
+            "duration-200",
+            "ease-in-out"
+          ],
+          "icon": "light_mode",
+          "action": "click-action",
+          "expectedBehavior": "produce visible DOM/state/URL feedback; never empty onClick"
+        },
+        {
+          "kind": "button",
+          "label": "Azalt",
+          "classes": [
+            "bg-surface-container",
+            "h-14",
+            "w-14",
+            "rounded-xl",
+            "flex",
+            "items-center",
+            "justify-center",
+            "text-on-surface",
+            "hover:bg-surface-container-high",
+            "transition-colors",
+            "active:scale-95",
+            "duration-200",
+            "shadow-[0_2px_8px_rgba(42,52,57,0.04)]"
+          ],
+          "icon": "remove",
+          "action": "decrement",
+          "expectedBehavior": "decrease visible value/state and persist if PRD requires"
+        },
+        {
+          "kind": "button",
+          "label": "Artır",
+          "classes": [
+            "bg-gradient-to-b",
+            "from-primary",
+            "to-primary-dim",
+            "shadow-[inset_0_1px_0_rgba(255,255,255,0.15),0_12px_24px_rgba(86,94,116,0.25)]",
+            "h-20",
+            "w-20",
+            "rounded-xl",
+            "flex",
+            "items-center",
+            "justify-center",
+            "text-on-primary",
+            "hover:scale-[1.02]",
+            "transition-transform",
+            "active:scale-95",
+            "duration-200"
+          ],
+          "icon": "add",
+          "action": "increment",
+          "expectedBehavior": "increase visible value/state and persist if PRD requires"
+        },
+        {
+          "kind": "button",
+          "label": "Sıfırla",
+          "classes": [
+            "text-error",
+            "flex",
+            "items-center",
+            "gap-1.5",
+            "text-sm",
+            "font-medium",
+            "hover:bg-error-container/20",
+            "px-3",
+            "py-2",
+            "rounded-lg",
+            "transition-colors",
+            "active:scale-95",
+            "duration-200",
+            "group"
+          ],
+          "icon": "restart_alt",
+          "action": "reset",
+          "expectedBehavior": "reset visible value/state, with confirmation if destructive"
+        },
+        {
+          "kind": "button",
+          "label": "Geçmiş",
+          "classes": [
+            "text-on-surface-variant",
+            "flex",
+            "items-center",
+            "gap-2",
+            "text-sm",
+            "font-medium",
+            "hover:bg-surface-container-highest",
+            "px-4",
+            "py-2.5",
+            "rounded-lg",
+            "transition-colors",
+            "bg-surface-container-low",
+            "shadow-[0_4px_12px_rgba(42,52,57,0.04)]",
+            "active:scale-95",
+            "duration-200"
+          ],
+          "icon": "history",
+          "action": "navigate",
+          "expectedBehavior": "navigate:/history",
+          "expectedRoute": "/history",
+          "routeInferred": true
+        }
+      ],
+      "inputs": [],
+      "navLinks": [],
+      "cards": [],
+      "icons": [
+        "light_mode",
+        "remove",
+        "add",
+        "restart_alt",
+        "history"
+      ],
+      "images": [],
+      "cssVars": {},
+      "colorPalette": {
+        "surface-variant": "#d9e4ea",
+        "on-secondary-fixed": "#314055",
+        "on-surface-variant": "#566166",
+        "surface-container-highest": "#d9e4ea",
+        "secondary-fixed": "#d3e4fe",
+        "surface-container-high": "#e1e9ee",
+        "on-primary": "#f7f7ff",
+        "secondary-container": "#d3e4fe",
+        "tertiary-dim": "#54506b",
+        "tertiary-container": "#e3dbfd",
+        "surface-bright": "#f7f9fb",
+        "on-tertiary-container": "#514d68",
+        "on-primary-fixed-variant": "#535b71",
+        "error-container": "#fe8983",
+        "on-surface": "#2a3439",
+        "surface-tint": "#565e74",
+        "primary-fixed": "#dae2fd",
+        "on-primary-fixed": "#373f54",
+        "on-secondary-container": "#435368",
+        "inverse-on-surface": "#9a9d9f",
+        "on-background": "#2a3439",
+        "on-primary-container": "#4a5167",
+        "inverse-surface": "#0b0f10",
+        "surface-dim": "#cfdce3",
+        "on-secondary-fixed-variant": "#4d5d73",
+        "on-error-container": "#752121",
+        "outline": "#717c82",
+        "on-secondary": "#f7f9ff",
+        "outline-variant": "#a9b4b9",
+        "surface": "#f7f9fb",
+        "surface-container": "#e8eff3",
+        "on-tertiary": "#fcf7ff",
+        "tertiary-fixed-dim": "#d4cdee",
+        "inverse-primary": "#dae2fd",
+        "error-dim": "#4e0309",
+        "surface-container-low": "#f0f4f7",
+        "on-tertiary-fixed": "#3e3a54",
+        "secondary-dim": "#44546a",
+        "tertiary-fixed": "#e3dbfd",
+        "surface-container-lowest": "#ffffff",
+        "secondary": "#506076",
+        "primary-dim": "#4a5268",
+        "secondary-fixed-dim": "#c5d6f0",
+        "primary-fixed-dim": "#ccd4ee",
+        "background": "#f7f9fb",
+        "error": "#9f403d",
+        "primary-container": "#dae2fd",
+        "primary": "#565e74",
+        "tertiary": "#605c78",
+        "on-error": "#fff7f6",
+        "on-tertiary-fixed-variant": "#5b5672"
+      },
+      "fonts": [
+        "Inter",
+        "Material Symbols Outlined"
+      ],
+      "layoutHints": {
+        "flexDirection": "col",
+        "gap": "3"
+      },
+      "behaviorContract": [
+        {
+          "kind": "button",
+          "label": "Toggle Theme",
+          "icon": "light_mode",
+          "action": "click-action",
+          "expectedBehavior": "produce visible DOM/state/URL feedback; never empty onClick"
+        },
+        {
+          "kind": "button",
+          "label": "Azalt",
+          "icon": "remove",
+          "action": "decrement",
+          "expectedBehavior": "decrease visible value/state and persist if PRD requires"
+        },
+        {
+          "kind": "button",
+          "label": "Artır",
+          "icon": "add",
+          "action": "increment",
+          "expectedBehavior": "increase visible value/state and persist if PRD requires"
+        },
+        {
+          "kind": "button",
+          "label": "Sıfırla",
+          "icon": "restart_alt",
+          "action": "reset",
+          "expectedBehavior": "reset visible value/state, with confirmation if destructive"
+        },
+        {
+          "kind": "button",
+          "label": "Geçmiş",
+          "icon": "history",
+          "action": "navigate",
+          "route": "/history",
+          "expectedBehavior": "navigate:/history"
+        }
+      ],
+      "tabBar": [],
+      "title": "Ana Sayfa"
+    }
+  }
+}
