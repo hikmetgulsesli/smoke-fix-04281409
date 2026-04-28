@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="tr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Dashboard - smoke-fix-04281409</title>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Google Fonts: Inter -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Theme Configuration -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-secondary-fixed-variant": "#4e5d6f",
+                    "surface-container-high": "#031d4b",
+                    "tertiary-container": "#e3dbfd",
+                    "on-tertiary-fixed": "#3e3a54",
+                    "secondary-fixed-dim": "#c6d6ec",
+                    "primary-fixed": "#e0e3e5",
+                    "primary": "#c4c7c9",
+                    "surface-tint": "#c4c7c9",
+                    "on-surface-variant": "#91aaeb",
+                    "secondary": "#909fb4",
+                    "surface-container-highest": "#00225a",
+                    "tertiary-fixed": "#e3dbfd",
+                    "primary-dim": "#b6b9bb",
+                    "surface-dim": "#060e20",
+                    "on-primary": "#3d4142",
+                    "on-tertiary-fixed-variant": "#5b5672",
+                    "tertiary-fixed-dim": "#d4cdee",
+                    "on-primary-container": "#ced1d2",
+                    "on-secondary-fixed": "#324052",
+                    "inverse-surface": "#faf8ff",
+                    "surface-container": "#05183c",
+                    "secondary-container": "#2e3c4e",
+                    "error-dim": "#bb5551",
+                    "surface-bright": "#002867",
+                    "secondary-dim": "#909fb4",
+                    "surface-variant": "#00225a",
+                    "surface-container-lowest": "#000000",
+                    "on-error-container": "#ff9993",
+                    "outline": "#5b74b1",
+                    "primary-container": "#444749",
+                    "on-error": "#490106",
+                    "error": "#ee7d77",
+                    "on-primary-fixed": "#3c4042",
+                    "background": "#060e20",
+                    "secondary-fixed": "#d4e4fa",
+                    "tertiary-dim": "#d4cdee",
+                    "outline-variant": "#2b4680",
+                    "surface": "#060e20",
+                    "inverse-primary": "#5c5f61",
+                    "inverse-on-surface": "#4d556b",
+                    "tertiary": "#f1ebff",
+                    "on-secondary-container": "#b1c0d6",
+                    "error-container": "#7f2927",
+                    "on-primary-fixed-variant": "#595c5e",
+                    "on-background": "#dee5ff",
+                    "on-secondary": "#122131",
+                    "primary-fixed-dim": "#d2d5d7",
+                    "on-surface": "#dee5ff",
+                    "on-tertiary-container": "#514d68",
+                    "surface-container-low": "#06122d",
+                    "on-tertiary": "#5a5571"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "2xl": "1rem",
+                    "3xl": "1.5rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                "48": "12rem"
+            },
+            "fontFamily": {
+                    "headline": ["Inter", "sans-serif"],
+                    "display": ["Inter", "sans-serif"],
+                    "body": ["Inter", "sans-serif"],
+                    "label": ["Inter", "sans-serif"]
+            }
+          }
+        }
+      }
+    </script>
+</head>
+<body class="bg-surface-dim text-on-surface font-body min-h-screen flex flex-col antialiased selection:bg-primary-container selection:text-on-primary-container">
+<!-- TopAppBar Component (from JSON) -->
+<header class="fixed top-0 w-full z-50 bg-slate-950/80 backdrop-blur-xl text-slate-300 dark:text-slate-200 font-['Inter'] tracking-tight headline-lg shadow-[0_20px_40px_rgba(0,0,0,0.4)]">
+<div class="flex justify-between items-center px-8 h-20 w-full max-w-screen-2xl mx-auto no-border tonal-shift-bg">
+<!-- Brand Logo -->
+<div class="text-xl font-semibold tracking-tighter text-slate-100 uppercase">
+                smoke-fix-04281409
+            </div>
+<!-- Trailing Icons -->
+<nav class="flex items-center gap-2">
+<button aria-label="Toggle Dark Mode" class="p-3 text-slate-500 hover:bg-slate-800/40 transition-all duration-300 ease-in-out active:scale-95 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined">dark_mode</span>
+</button>
+<button aria-label="History" class="p-3 text-slate-500 hover:bg-slate-800/40 transition-all duration-300 ease-in-out active:scale-95 rounded-full flex items-center justify-center gap-2">
+<span class="material-symbols-outlined">history</span>
+<span class="text-sm font-medium tracking-wide">Geçmiş</span>
+</button>
+</nav>
+</div>
+</header>
+<!-- Main Content: The Midnight Monolith -->
+<main class="flex-1 flex flex-col items-center justify-center px-6 pt-32 pb-24 relative overflow-hidden">
+<!-- Ambient Background Glow -->
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[40rem] h-[40rem] bg-surface-container-highest rounded-full blur-[120px] opacity-20 pointer-events-none"></div>
+<!-- Counter Interface Wrapper -->
+<div class="relative z-10 flex flex-col items-center w-full max-w-4xl">
+<!-- Status/Context Label -->
+<div class="mb-12 flex items-center gap-3 bg-surface-container-low px-4 py-2 rounded-full border border-outline-variant/20 shadow-[0_4px_20px_rgba(0,0,0,0.2)]">
+<div class="w-2 h-2 rounded-full bg-primary animate-pulse"></div>
+<span class="text-xs font-label uppercase tracking-[0.1em] text-secondary">Aktif Oturum</span>
+</div>
+<!-- The Hero Monolith Value -->
+<div class="flex items-center justify-center mb-24 w-full">
+<h1 class="text-[8rem] md:text-[14rem] font-display font-bold text-on-surface leading-none tracking-tighter drop-shadow-[0_20px_40px_rgba(0,0,0,0.4)] tabular-nums">
+                    0
+                </h1>
+</div>
+<!-- Precision Controls -->
+<div class="flex items-end justify-center gap-8 md:gap-16 w-full">
+<!-- Azalt (-) -->
+<button aria-label="Azalt" class="group flex flex-col items-center justify-center w-24 h-24 md:w-28 md:h-28 rounded-2xl bg-surface-container text-secondary hover:text-on-surface hover:bg-surface-container-high transition-all duration-300 active:scale-95 shadow-[0_10px_30px_rgba(0,0,0,0.2)] border border-transparent hover:border-outline-variant/30">
+<span class="material-symbols-outlined text-4xl mb-2 transition-transform group-hover:-translate-y-1 group-active:translate-y-0">remove</span>
+<span class="text-[10px] font-label uppercase tracking-widest opacity-70 group-hover:opacity-100">Azalt</span>
+</button>
+<!-- Artır (+) : Glass & Gradient -->
+<button aria-label="Artır" class="group flex flex-col items-center justify-center w-36 h-36 md:w-44 md:h-44 rounded-[2rem] bg-surface-bright/60 backdrop-blur-xl bg-gradient-to-br from-primary/10 to-transparent text-primary hover:text-on-surface transition-all duration-300 active:scale-95 shadow-[0_30px_60px_rgba(0,0,0,0.5)] border border-outline-variant/30 hover:border-primary/40 relative overflow-hidden">
+<!-- Internal Glow -->
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-highest/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+<span class="material-symbols-outlined text-6xl md:text-7xl mb-3 relative z-10 transition-transform group-hover:-translate-y-2 group-active:translate-y-0" style="font-variation-settings: 'FILL' 1;">add</span>
+<span class="text-xs font-label uppercase tracking-[0.15em] relative z-10 text-primary group-hover:text-on-surface transition-colors">Artır</span>
+</button>
+<!-- Sıfırla (Reset) -->
+<button aria-label="Sıfırla" class="group flex flex-col items-center justify-center w-24 h-24 md:w-28 md:h-28 rounded-2xl bg-surface-container text-secondary hover:text-error hover:bg-error-container/20 transition-all duration-300 active:scale-95 shadow-[0_10px_30px_rgba(0,0,0,0.2)] border border-transparent hover:border-error-dim/30">
+<span class="material-symbols-outlined text-3xl mb-2 transition-transform group-hover:-rotate-180 duration-500">refresh</span>
+<span class="text-[10px] font-label uppercase tracking-widest opacity-70 group-hover:opacity-100">Sıfırla</span>
+</button>
+</div>
+</div>
+</main>
+</body></html>
